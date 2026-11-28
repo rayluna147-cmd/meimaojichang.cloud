@@ -1,0 +1,50 @@
+{
+  "name": "速界",
+  "slug": "sujie",
+  "description": "本次榜单排位第 4。折前 15 元/月、每月 50G 流量，配合优惠码 sujie888，与快狸同属 15 元轻量入门梯队，适合预算敏感或需要多一条备用订阅的用户。",
+  "registrationUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "hasAffiliateLink": true,
+  "promoCode": "sujie888",
+  "featured": true,
+  "rankOrder": 4,
+  "status": "published",
+  "priceRange": "¥15/月起（折前）",
+  "suitableFor": ["低预算入门", "轻度日常上网", "多机场备用方案"],
+  "serviceFeatures": ["15元/50G 入门档", "优惠码 sujie888", "适合作为低成本备用"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng"],
+  "pros": [
+    "15 元起步门槛低，配合优惠码 sujie888 试错压力小。",
+    "适合与 18 元大流量主力机场搭配，作为应急备用。"
+  ],
+  "cons": [
+    "50G 流量额度偏轻度，不适合大文件下载或高频 4K 流媒体。"
+  ],
+  "buyingNotes": [
+    "结算页输入优惠码 sujie888。",
+    "建议优先月付测试本地网络延迟与晚高峰表现。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥15（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "50GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 sujie888，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "速界和快狸参数一样，怎么选？",
+      "a": "两家折前都是 15 元/月 50G 流量，属于同一入门价位段，建议根据自己的宽带运营商分别用月付小额实测，谁在晚高峰更稳就留谁。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-pricing-guide", "how-to-choose-airport"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

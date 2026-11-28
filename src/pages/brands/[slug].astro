@@ -1,0 +1,215 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import PriceTable from '@components/PriceTable.astro';
+import SpeedTestReport from '@components/SpeedTestReport.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles, getPublishedBrands, type BrandData } from '@utils/content';
+import { CLIENTS } from '@data/clients';
+import { SITE } from '@data/site';
+
+export async function getStaticPaths() {
+  const brands = await getPublishedBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandData;
+}
+
+const { brand } = Astro.props;
+const allArticles = await getPublishedArticles();
+const relatedArticles = allArticles.filter((a) => brand.relatedArticleSlugs.includes(a.id)).slice(0, 3);
+const matchedClients = CLIENTS.filter((c) => brand.supportedClients.includes(c.slug));
+const visitUrl = brand.registrationUrl || brand.officialWebsite;
+---
+
+<BaseLayout
+  title={`${brand.name} 机场评测、套餐价格与使用资料`}
+  description={`${brand.name} 机场品牌档案：套餐价格、客户端兼容性、独立实测记录、优缺点分析与购买注意事项。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb
+        dark={true}
+        items={[
+          { label: '首页', href: '/' },
+          { label: '机场品牌库', href: '/brands/' },
+          { label: brand.name },
+        ]}
+      />
+      <div class="brand-hero">
+        <div class="brand-hero-main">
+          {brand.logo ? (
+            <img src={brand.logo} alt={`${brand.name} Logo`} width="64" height="64" class="brand-hero-logo" />
+          ) : (
+            <div class="brand-hero-monogram" aria-hidden="true">{brand.name.slice(0, 2)}</div>
+          )}
+          <div>
+            <h1>{brand.name}</h1>
+            <p class="section-desc">{brand.description}</p>
+            <div class="brand-hero-meta">
+              <span class="badge badge-dark">价格区间：{brand.priceRange || '暂未核验'}</span>
+              <span class="badge badge-dark">最近资料核验：{brand.lastVerifiedAt || '待核验'}</span>
+            </div>
+          </div>
+        </div>
+        {visitUrl && (
+          <div class="brand-hero-cta">
+            <a
+              href={visitUrl}
+              class="btn btn-primary"
+              target="_blank"
+              rel={brand.hasAffiliateLink ? 'nofollow sponsored noopener noreferrer' : 'noopener noreferrer'}
+            >
+              访问 {brand.name} 官网
+            </a>
+            {brand.promoCode && <div class="promo-pill">优惠码：{brand.promoCode}</div>}
+          </div>
+        )}
+      </div>
+      {brand.hasAffiliateLink && visitUrl && (
+        <p class="hero-affiliate-note">{SITE.affiliateDisclosureShort}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" data-pagefind-body>
+    <div class="container brand-detail-stack">
+      <div class="card">
+        <h2>服务特点与支持平台</h2>
+        <div class="detail-chips">
+          {brand.serviceFeatures.map((f) => <span class="badge">{f}</span>)}
+          {brand.supportedPlatforms.map((p) => <span class="badge badge-muted">{p}</span>)}
+        </div>
+      </div>
+
+      <div>
+        <h2>套餐与价格表</h2>
+        <PriceTable plans={brand.plans} />
+      </div>
+
+      <div>
+        <h2>独立实测与性能记录</h2>
+        <SpeedTestReport records={brand.testRecords} />
+      </div>
+
+      {matchedClients.length > 0 && (
+        <div class="card">
+          <h2>兼容客户端与配置教程</h2>
+          <div class="detail-chips">
+            {matchedClients.map((c) => (
+              <a href={`/clients/${c.slug}/`} class="btn btn-secondary btn-sm">{c.name}</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>主要优势</h2>
+          {brand.pros.length > 0 ? (
+            <ul>{brand.pros.map((item) => <li>{item}</li>)}</ul>
+          ) : (
+            <p class="section-desc">待补充核验资料。</p>
+          )}
+        </div>
+        <div class="card">
+          <h2>已知不足与注意事项</h2>
+          {brand.cons.length > 0 || brand.buyingNotes.length > 0 ? (
+            <ul>
+              {brand.cons.map((item) => <li>{item}</li>)}
+              {brand.buyingNotes.map((item) => <li>{item}</li>)}
+            </ul>
+          ) : (
+            <p class="section-desc">首次购买建议优先选择短期小额套餐验证本地网络表现。</p>
+          )}
+        </div>
+      </div>
+
+      {brand.faq.length > 0 && (
+        <div>
+          <h2>{brand.name} 常见问题</h2>
+          <FaqAccordion items={brand.faq} withSchema={true} />
+        </div>
+      )}
+
+      {relatedArticles.length > 0 && (
+        <div>
+          <h2>相关教程与选购指南</h2>
+          <div class="grid-3">
+            {relatedArticles.map((article) => <ArticleCard article={article} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand-hero-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 760px;
+  }
+  .brand-hero-logo,
+  .brand-hero-monogram {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+  .brand-hero-monogram {
+    background: var(--color-klein);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+  .brand-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .brand-hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .promo-pill {
+    font-size: 0.82rem;
+    color: var(--color-lime);
+  }
+  .hero-affiliate-note {
+    margin: 16px 0 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+  .brand-detail-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

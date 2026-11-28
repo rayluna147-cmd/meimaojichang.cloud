@@ -1,0 +1,214 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import TableOfContents from '@components/TableOfContents.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles, type ArticleEntry } from '@utils/content';
+import { SITE } from '@data/site';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const { title, description, category, tags, author, publishedAt, updatedAt, faq, relatedSlugs, sources } = article.data;
+
+const allArticles = await getPublishedArticles();
+let related = allArticles.filter((a) => a.id !== article.id && relatedSlugs.includes(a.id));
+if (related.length < 3) {
+  const sameCat = allArticles.filter((a) => a.id !== article.id && a.data.category === category && !related.some((r) => r.id === a.id));
+  related = [...related, ...sameCat].slice(0, 3);
+}
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: {
+    '@type': 'Organization',
+    name: author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.domain,
+  },
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  mainEntityOfPage: new URL(`/articles/${article.id}/`, SITE.domain).toString(),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/articles/${article.id}/`}
+  ogType="article"
+  publishedTime={publishedAt}
+  modifiedTime={updatedAt}
+  jsonLd={articleSchema}
+  showReadingProgress={true}
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb
+        dark={true}
+        items={[
+          { label: '首页', href: '/' },
+          { label: '全部文章', href: '/articles/' },
+          { label: category },
+        ]}
+      />
+      <div class="article-head">
+        <span class="badge badge-dark">{category}</span>
+        <h1 class="article-h1">{title}</h1>
+        <p class="section-desc">{description}</p>
+        <div class="article-meta-bar">
+          <span>编辑：{author}</span>
+          <span>·</span>
+          <span>发布：{publishedAt}</span>
+          <span>·</span>
+          <span>最近更新：{updatedAt}</span>
+          <button type="button" class="copy-link-btn" id="copy-article-url">复制文章链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="article-main">
+        <div class="prose" data-pagefind-body>
+          <Content />
+        </div>
+
+        {faq.length > 0 && (
+          <div style="margin-top: 44px;">
+            <h2>常见问题 FAQ</h2>
+            <FaqAccordion items={faq} withSchema={true} />
+          </div>
+        )}
+
+        <div class="notice-box" style="margin-top: 36px;">
+          <strong>编辑说明与资料来源</strong>
+          <p style="margin: 6px 0 0; font-size: 0.88rem; color: var(--color-text-secondary);">
+            本文由「{author}」整理维护，最近核验更新于 {updatedAt}。文中涉及软件下载链接均优先指向官方项目或可信应用商店；若部分服务商条款随时间变动，请以官方实时公告为准。
+          </p>
+          {sources.length > 0 && (
+            <ul style="margin: 8px 0 0; padding-left: 1.2em; font-size: 0.84rem; color: var(--color-text-secondary);">
+              {sources.map((s) => <li>{s}</li>)}
+            </ul>
+          )}
+        </div>
+
+        {tags.length > 0 && (
+          <div class="article-tags">
+            {tags.map((tag) => <span class="badge badge-muted">#{tag}</span>)}
+          </div>
+        )}
+      </article>
+
+      <aside class="article-sidebar">
+        <TableOfContents headings={headings} />
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <div class="container" style="margin-top: 64px;">
+        <h2>相关推荐阅读</h2>
+        <div class="grid-3">
+          {related.map((item) => <ArticleCard article={item} />)}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .article-head {
+    max-width: 860px;
+  }
+  .article-h1 {
+    margin-top: 12px;
+    font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  }
+  .article-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 0.84rem;
+    color: var(--color-muted);
+  }
+  .copy-link-btn {
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .copy-link-btn:hover {
+    background: var(--color-electric);
+    border-color: var(--color-electric);
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 44px;
+    align-items: start;
+  }
+  .article-main {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 36px 40px;
+  }
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  @media (max-width: 1024px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .article-sidebar {
+      order: -1;
+    }
+    .article-main {
+      padding: 24px 20px;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('copy-article-url');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = '已复制链接';
+        setTimeout(() => (btn.textContent = '复制文章链接'), 1800);
+      } catch {
+        btn.textContent = '请手动复制地址栏';
+      }
+    });
+  })();
+</script>

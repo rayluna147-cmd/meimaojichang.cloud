@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['ladder-recommendation-guide', 'how-to-choose-airport', 'airport-vs-vpn', 'airport-pricing-guide', '2026-airport-recommendation-guide', 'how-to-evaluate-airport-brand'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="梯子推荐专题｜新手怎么选、买、用稳定好用的梯子"
+  description="面向新手与日常用户的梯子推荐专题：拆解梯子（机场）与传统 VPN 的区别、预算控制、客户端搭配与长期使用建议。"
+  canonicalPath="/ladder-recommendations/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport-recommendations/' }, { label: '梯子推荐' }]} />
+      <div class="section-eyebrow">LADDER RECOMMENDATIONS</div>
+      <h1>梯子推荐专题</h1>
+      <p class="section-desc">
+        很多用户习惯将代理机场称为「梯子」。本专题聚焦新手常见困惑：从理解概念、对比预算到挑选适配手机与电脑的客户端。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

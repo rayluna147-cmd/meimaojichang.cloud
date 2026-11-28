@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['clash-subscription-import-update', 'subscription-update-failed', 'subscription-import-failed'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="机场订阅怎么更新？自动更新设置与更新失败排查"
+  description="教你如何在 Clash、小火箭、v2rayN 与 v2rayNG 中手动及定时更新机场订阅，及时同步最新节点并排查更新失败问题。"
+  canonicalPath="/tutorials/update-subscription/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '使用教程', href: '/tutorials/' }, { label: '订阅更新教程' }]} />
+      <div class="section-eyebrow">SUBSCRIPTION UPDATE</div>
+      <h1>机场订阅更新与维护指南</h1>
+      <p class="section-desc">机场节点 IP、端口与线路会定期调整，养成定期更新订阅的习惯是保持连接稳定的关键。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

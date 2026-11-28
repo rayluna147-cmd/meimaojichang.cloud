@@ -1,0 +1,566 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SearchBox from '@components/SearchBox.astro';
+import RankingTable from '@components/RankingTable.astro';
+import BrandCard from '@components/BrandCard.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import { BENTO_ENTRIES } from '@data/navigation';
+import { CLIENTS } from '@data/clients';
+import { SITE } from '@data/site';
+import { getPublishedArticles, getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+const articles = await getPublishedArticles();
+const latestArticles = articles.slice(0, 6);
+
+const homeClients = CLIENTS.filter((c) => c.slug !== 'clash-for-windows');
+
+const beginnerSteps = [
+  { num: '01', title: '机场是什么？', desc: '理解机场服务、订阅链接与代理协议的基本关系。', href: '/articles/2026-airport-recommendation-guide/' },
+  { num: '02', title: '机场和客户端有什么区别？', desc: '分清服务提供商（节点）与本地连接软件（客户端）。', href: '/articles/airport-vs-vpn/' },
+  { num: '03', title: '机场套餐如何选择？', desc: '对比月付、季付、年付与按量流量包的真实成本。', href: '/articles/airport-pricing-guide/' },
+  { num: '04', title: 'Windows 电脑使用什么客户端？', desc: '优先选择 Clash Verge Rev 或 v2rayN。', href: '/clients/windows/' },
+  { num: '05', title: 'Android 使用什么客户端？', desc: '轻量稳定的 v2rayNG 与 Clash Meta 生态指南。', href: '/clients/android/' },
+  { num: '06', title: 'iPhone 使用什么客户端？', desc: 'Shadowrocket 小火箭、Stash 与 Quantumult X 对比。', href: '/clients/ios/' },
+  { num: '07', title: '如何导入订阅？', desc: '复制订阅链接并完成首次导入与节点测速。', href: '/tutorials/import-subscription/' },
+  { num: '08', title: '连接失败怎么办？', desc: '系统代理、节点超时、时间同步与订阅更新排查。', href: '/troubleshooting/connection-failed/' },
+];
+
+const homeFaqs = [
+  {
+    q: '新手第一次选择机场，应该优先看哪些指标？',
+    a: '建议优先核对套餐价格透明度（支持小额月付试错）、客户端订阅兼容性（是否原生提供 Clash/通用订阅）、流量重置规则以及是否有清晰的售后工单入口，不要仅凭单次测速截图下单。',
+    href: '/articles/how-to-choose-airport/',
+  },
+  {
+    q: '为什么没毛机场排行榜目前没有虚构评分或假测速数据？',
+    a: '没毛编辑部坚持可核验原则：只有完成官网套餐核查、客户端实测与资料来源记录的品牌才会公开入榜；未核验信息统一标注待核验或暂无独立实测记录。',
+    href: '/articles/airport-review-methodology/',
+  },
+  {
+    q: 'Clash for Windows 还能继续使用吗？',
+    a: 'Clash for Windows 原作者已停止维护并归档项目，不再修复安全漏洞且无法兼容部分新协议。建议 Windows 与 macOS 用户平滑迁移至开源活跃维护的 Clash Verge Rev 或 v2rayN。',
+    href: '/articles/clash-for-windows-status-and-alternatives/',
+  },
+  {
+    q: 'iPhone 下载小火箭（Shadowrocket）需要什么条件？',
+    a: '中国大陆区 App Store 未上架此类工具，需使用美区、港区等海外 Apple ID 登录 App Store 购买下载。切勿在系统 iCloud 登录他人共享账号。',
+    href: '/articles/shadowrocket-complete-guide/',
+  },
+  {
+    q: '机场订阅导入失败或更新超时怎么排查？',
+    a: '先确认复制的是对应客户端格式（如 Clash YAML 与通用 Base64 不可混用），再检查套餐是否到期、本地系统时间是否准确，必要时通过机场官网获取最新订阅地址。',
+    href: '/articles/subscription-import-failed/',
+  },
+];
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  alternateName: SITE.enName,
+  url: SITE.domain,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.domain}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout
+  title="没毛机场｜机场推荐、机场排行榜与全平台客户端百科"
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={websiteSchema}
+>
+  <!-- B. HERO SECTION -->
+  <section class="hero section-dark">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="section-eyebrow hero-anim-1">MEIMAO / AIRPORT DIRECTORY</div>
+        <h1 class="hero-title hero-anim-2">
+          <span class="text-gradient-blue">机场推荐与梯子使用指南</span>
+        </h1>
+        <p class="hero-subtitle hero-anim-3">
+          从机场品牌、套餐价格到客户端使用教程，帮助你了解不同服务的特点，找到适合自己的选择。
+        </p>
+        <div class="hero-actions hero-anim-4">
+          <a href="/airport-recommendations/" class="btn btn-primary">查看机场推荐</a>
+          <a href="/clients/" class="btn btn-dark-outline">进入客户端百科</a>
+        </div>
+        <div class="hero-search hero-anim-4">
+          <SearchBox dark={true} id="hero-search-input" />
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+          <defs>
+            <radialGradient id="kleinGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#315BFF" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#080B12" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="280" cy="210" r="195" fill="url(#kleinGlow)" />
+          <!-- Architectural grid -->
+          <g stroke="#315BFF" stroke-opacity="0.16" stroke-width="1">
+            <path d="M40 70H480M40 150H480M40 230H480M40 310H480M40 390H480" />
+            <path d="M100 30V410M200 30V410M300 30V410M400 30V410" />
+          </g>
+          <!-- Klein Blue geometric blocks -->
+          <rect x="82" y="88" width="144" height="106" rx="14" fill="#002FA7" fill-opacity="0.72" stroke="#315BFF" stroke-width="1.5" />
+          <rect x="266" y="142" width="174" height="122" rx="14" fill="#101624" stroke="#315BFF" stroke-width="1.5" />
+          <rect x="132" y="258" width="160" height="96" rx="14" fill="#111827" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          <!-- Digital routing lines -->
+          <path d="M154 141L320 198L212 306L154 141" stroke="#315BFF" stroke-width="2" stroke-dasharray="5 5" />
+          <path d="M226 141H266M353 264V310H292" stroke="#C8F36B" stroke-width="2" stroke-linecap="round" />
+          <!-- Labels inside blocks -->
+          <text x="102" y="122" fill="#E8EEFF" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">BRAND INDEX</text>
+          <text x="102" y="152" fill="#FFFFFF" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="700">品牌与套餐核验</text>
+          <text x="286" y="176" fill="#C8F36B" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">CLIENT ENCYCLOPEDIA</text>
+          <text x="286" y="206" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="700">Clash · Shadowrocket</text>
+          <text x="286" y="230" fill="#8995AD" font-family="Inter, sans-serif" font-size="13">v2rayN · sing-box · Stash</text>
+          <text x="152" y="294" fill="#8995AD" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">GEO / SEO KNOWLEDGE</text>
+          <text x="152" y="324" fill="#FFFFFF" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700">可核验评测与排障</text>
+          <!-- Node dots -->
+          <circle cx="154" cy="141" r="5" fill="#C8F36B" />
+          <circle cx="320" cy="198" r="5" fill="#315BFF" />
+          <circle cx="212" cy="306" r="5" fill="#FFFFFF" />
+          <circle cx="400" cy="150" r="4" fill="#C8F36B" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. QUICK ENTRY BENTO GRID -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">QUICK NAVIGATION</div>
+          <h2>核心专题快速入口</h2>
+          <p class="section-desc">按使用需求直达机场排行榜、品牌数据库、性价比分析与全平台客户端百科。</p>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        {BENTO_ENTRIES.map((item) => (
+          <a href={item.href} class={`bento-card bento-${item.accent}`} data-reveal>
+            <div class="bento-en">{item.en}</div>
+            <h3 class="bento-title">{item.title}</h3>
+            <p class="bento-desc">{item.desc}</p>
+            <span class="bento-arrow">进入专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- E. AIRPORT RANKING -->
+  <section class="section section-alt" id="rankings">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">DYNAMIC RANKING</div>
+          <h2>机场推荐排行榜</h2>
+          <p class="section-desc">由品牌数据库动态驱动，预留首批 6 个推荐位并支持无限扩展。所有收录品牌均以可核验资料为准。</p>
+        </div>
+        <a href="/rankings/" class="btn btn-secondary">查看完整榜单与标准</a>
+      </div>
+
+      <RankingTable brands={brands} showFilters={true} reservedSlots={6} />
+    </div>
+  </section>
+
+  <!-- F. DISCOVER MORE BRANDS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">BRAND DIRECTORY</div>
+          <h2>发现更多机场品牌</h2>
+          <p class="section-desc">整理不同机场品牌的套餐、客户端兼容情况、服务特点和使用资料。</p>
+        </div>
+        <div class="section-actions">
+          <a href="/brands/" class="btn btn-secondary">查看全部品牌</a>
+          <a href="/comparisons/" class="btn btn-secondary">品牌对比</a>
+        </div>
+      </div>
+
+      {brands.length > 0 ? (
+        <div class="grid-3">
+          {brands.slice(0, 6).map((brand) => (
+            <BrandCard brand={brand} />
+          ))}
+        </div>
+      ) : (
+        <div class="card empty-brand-callout" data-reveal>
+          <div>
+            <h3>机场品牌数据库已就绪（等待录入真实核验资料）</h3>
+            <p class="section-desc">
+              品牌详情页模板、动态套餐表、测速记录组件与自动 SEO 路由均已搭建完成。录入真实品牌 JSON 数据后，此处将自动呈现品牌卡片并支持分类检索。
+            </p>
+          </div>
+          <a href="/articles/how-to-evaluate-airport-brand/" class="btn btn-primary">先看品牌核验指南</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- G. CLIENT ENCYCLOPEDIA -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">CLIENT ENCYCLOPEDIA</div>
+          <h2>全平台客户端百科</h2>
+          <p class="section-desc">覆盖 Windows、macOS、Android 与 iOS 主流客户端，只收录官方项目或可信应用商店渠道。</p>
+        </div>
+        <a href="/clients/" class="btn btn-dark-outline">进入客户端总览</a>
+      </div>
+
+      <div class="grid-4 os-grid">
+        <a href="/clients/windows/" class="card card-dark os-card" data-reveal>
+          <span class="badge badge-dark">DESKTOP</span>
+          <h3>Windows</h3>
+          <p>Clash Verge Rev · v2rayN · sing-box</p>
+        </a>
+        <a href="/clients/macos/" class="card card-dark os-card" data-reveal>
+          <span class="badge badge-dark">DESKTOP</span>
+          <h3>macOS</h3>
+          <p>Clash Verge Rev · Stash · Quantumult X</p>
+        </a>
+        <a href="/clients/android/" class="card card-dark os-card" data-reveal>
+          <span class="badge badge-dark">MOBILE</span>
+          <h3>Android</h3>
+          <p>v2rayNG · Clash Meta · sing-box</p>
+        </a>
+        <a href="/clients/ios/" class="card card-dark os-card" data-reveal>
+          <span class="badge badge-dark">MOBILE</span>
+          <h3>iOS / iPhone</h3>
+          <p>Shadowrocket · Stash · Quantumult X</p>
+        </a>
+      </div>
+
+      <div class="client-pills-wrap" data-reveal>
+        {homeClients.map((client) => (
+          <a href={`/clients/${client.slug}/`} class="client-pill">
+            <span class="client-pill-dot" aria-hidden="true"></span>
+            <span>{client.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- H. LATEST ARTICLES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">LATEST EDITORIAL</div>
+          <h2>最新指南与深度文章</h2>
+          <p class="section-desc">由没毛编辑部撰写维护，覆盖机场选购、客户端配置、订阅管理与常见故障排查。</p>
+        </div>
+        <a href="/articles/" class="btn btn-secondary">浏览全部 {articles.length} 篇文章</a>
+      </div>
+
+      <div class="grid-3">
+        {latestArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- I. BEGINNER ONBOARDING -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">BEGINNER GUIDE</div>
+          <h2>第一次了解机场应该看什么？</h2>
+          <p class="section-desc">按顺序读完这 8 个核心问题，快速建立清晰认知并完成首次客户端配置。</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        {beginnerSteps.map((step) => (
+          <a href={step.href} class="card step-card" data-reveal>
+            <div class="step-num">{step.num}</div>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-desc">{step.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- J. HOME FAQ -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">FREQUENTLY ASKED</div>
+          <h2>常见问题 FAQ</h2>
+          <p class="section-desc">针对机场推荐、客户端选择与订阅排查的高频疑问解答。</p>
+        </div>
+        <a href="/faq/" class="btn btn-secondary btn-sm">更多 FAQ</a>
+      </div>
+
+      <FaqAccordion items={homeFaqs} withSchema={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 76px 84px;
+    border-bottom: 1px solid var(--color-border-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 44px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+    line-height: 1.18;
+    margin-bottom: 18px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.08rem;
+    color: #C3CEE2;
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-svg {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+  }
+
+  .section-alt {
+    background-color: #EBEEF5;
+  }
+
+  .section-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .bento-klein {
+    background-color: var(--color-klein);
+    border-color: var(--color-klein);
+    color: var(--color-white);
+  }
+
+  .bento-klein .bento-title,
+  .bento-klein .bento-arrow {
+    color: var(--color-white);
+  }
+
+  .bento-klein .bento-en {
+    color: var(--color-lime);
+  }
+
+  .bento-klein .bento-desc {
+    color: #DCE6FF;
+  }
+
+  .bento-dark {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .bento-dark .bento-title,
+  .bento-dark .bento-arrow {
+    color: var(--color-white);
+  }
+
+  .bento-dark .bento-en {
+    color: #7FA2FF;
+  }
+
+  .bento-dark .bento-desc {
+    color: var(--color-muted);
+  }
+
+  .bento-light {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  .bento-light .bento-en {
+    color: var(--color-electric);
+  }
+
+  .bento-light .bento-desc {
+    color: var(--color-text-secondary);
+  }
+
+  .bento-en {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .bento-title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .bento-desc {
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+    flex: 1;
+  }
+
+  .bento-arrow {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .empty-brand-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .os-grid {
+    margin-bottom: 24px;
+  }
+
+  .os-card h3 {
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+
+  .os-card p {
+    font-size: 0.86rem;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .client-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .client-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .client-pill:hover {
+    background-color: var(--color-electric);
+    border-color: var(--color-electric);
+    color: var(--color-white);
+  }
+
+  .client-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-lime);
+  }
+
+  .step-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-num {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-electric);
+    margin-bottom: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .step-title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-visual {
+      order: -1;
+      max-width: 380px;
+      margin-inline: auto;
+    }
+    .bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

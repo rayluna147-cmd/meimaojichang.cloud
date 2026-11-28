@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import RankingTable from '@components/RankingTable.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles, getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['airport-pricing-guide', 'how-to-choose-airport', 'airport-traffic-exhausted', 'airport-ranking-criteria'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="性价比机场专题｜预算控制、流量单价与便宜机场避坑"
+  description="如何理性评估性价比机场？拆解月付、季付、年付与不限时流量包的真实成本，避开超卖与低价陷阱。"
+  canonicalPath="/value-airports/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport-recommendations/' }, { label: '性价比机场' }]} />
+      <div class="section-eyebrow">VALUE PICKS</div>
+      <h1>性价比机场与预算专题</h1>
+      <p class="section-desc">
+        真正的性价比不是「标价最低」，而是「单位可用流量成本 + 晚高峰可用性 + 试错成本」的平衡。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <RankingTable brands={brands} showFilters={true} reservedSlots={6} />
+      <h2 style="margin-top: 48px;">性价比与套餐必读文章</h2>
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import RankingTable from '@components/RankingTable.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles, getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+const articles = (await getPublishedArticles()).filter((a) => a.data.category === '机场推荐');
+---
+
+<BaseLayout
+  title="2026 机场推荐专题｜选购框架、动态榜单与避坑指南"
+  description="2026 年中文机场推荐专题：涵盖机场排行榜、套餐价格分析、品牌判断方法与新手入门指南，帮助你根据实际场景筛选合适服务。"
+  canonicalPath="/airport-recommendations/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场推荐' }]} />
+      <div class="section-eyebrow">AIRPORT RECOMMENDATIONS</div>
+      <h1>2026 机场推荐专题</h1>
+      <p class="section-desc">
+        不盲目跟风、不轻信单一测速截图。本专题汇总可核验的机场排行榜、选购决策框架与核心深度文章。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-bottom: 20px;">动态推荐排行榜</h2>
+      <RankingTable brands={brands} showFilters={true} reservedSlots={6} />
+      <h2 style="margin-top: 52px; margin-bottom: 20px;">机场推荐核心指南</h2>
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

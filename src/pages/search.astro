@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜检索机场品牌、客户端百科与使用教程"
+  description="使用 Pagefind 静态全文搜索，快速查找没毛机场收录的品牌档案、Clash/小火箭客户端教程与故障排查文章。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+      <div class="section-eyebrow">SITE SEARCH</div>
+      <h1>站内全文搜索</h1>
+      <p class="section-desc">输入关键词实时检索全站文章、客户端百科与公开品牌档案。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card">
+        <div class="search-page-bar">
+          <input
+            type="search"
+            id="page-search-input"
+            class="page-search-input"
+            placeholder="例如：Clash Verge Rev、小火箭、订阅导入失败、月付套餐……"
+            autocomplete="off"
+            autofocus
+          />
+        </div>
+        <div id="page-search-status" class="search-status">请输入关键词开始搜索。</div>
+        <div id="page-search-results" class="page-search-results"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+  }
+  .page-search-input:focus {
+    border-color: var(--color-electric);
+    box-shadow: 0 0 0 3px rgba(49, 91, 255, 0.15);
+  }
+  .search-status {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+  }
+  .page-search-results {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('page-search-input');
+    const status = document.getElementById('page-search-status');
+    const box = document.getElementById('page-search-results');
+    if (!input || !status || !box) return;
+
+    let pfPromise = null;
+    async function getPf() {
+      if (!pfPromise) {
+        pfPromise = import('/pagefind/pagefind.js')
+          .then(async (pf) => {
+            if (pf.init) await pf.init();
+            return pf;
+          })
+          .catch(() => null);
+      }
+      return pfPromise;
+    }
+
+    async function runSearch(query) {
+      const q = query.trim();
+      if (!q) {
+        status.textContent = '请输入关键词开始搜索。';
+        box.innerHTML = '';
+        return;
+      }
+      status.textContent = '正在检索…';
+      const pf = await getPf();
+      if (!pf) {
+        status.textContent = '搜索索引尚未加载（开发模式下需先执行 npm run build 生成 Pagefind 索引）。';
+        box.innerHTML = '';
+        return;
+      }
+      const res = await pf.search(q);
+      if (res.results.length === 0) {
+        status.textContent = `未找到与「${q}」匹配的页面，建议缩短关键词或切换近义词。`;
+        box.innerHTML = '';
+        return;
+      }
+      status.textContent = `共找到 ${res.results.length} 条相关结果：`;
+      const items = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+      box.innerHTML = items
+        .map(
+          (item) =>
+            `<a class="pf-result-item" href="${item.url}">
+              <div class="pf-result-title">${item.meta?.title || item.url}</div>
+              <div class="pf-result-excerpt">${item.excerpt || ''}</div>
+            </a>`
+        )
+        .join('');
+    }
+
+    let timer = null;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => runSearch(input.value), 160);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q');
+    if (initialQ) {
+      input.value = initialQ;
+      runSearch(initialQ);
+    }
+  })();
+</script>

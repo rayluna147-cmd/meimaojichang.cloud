@@ -1,0 +1,50 @@
+{
+  "name": "快狸",
+  "slug": "kuaili",
+  "description": "本次榜单排位第 3。折前 15 元/月、每月 50G 流量，配合优惠码 kl888，主打低门槛轻量化起步，适合日常查资料、轻度办公或作为备用线路。",
+  "registrationUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "hasAffiliateLink": true,
+  "promoCode": "kl888",
+  "featured": true,
+  "rankOrder": 3,
+  "status": "published",
+  "priceRange": "¥15/月起（折前）",
+  "suitableFor": ["轻度浏览查资料", "学生与低预算入门", "备用订阅线路"],
+  "serviceFeatures": ["15元低门槛起步", "每月 50G 流量", "优惠码 kl888"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng"],
+  "pros": [
+    "15 元折前起步价，叠加优惠码 kl888 后入手负担很轻。",
+    "50G 流量对不常看 4K 视频、只查资料和日常浏览的用户来说刚好不浪费。"
+  ],
+  "cons": [
+    "折算每 GB 流量单价高于 18 元 100G/120G 档位，重度视频用户容易不够用。"
+  ],
+  "buyingNotes": [
+    "下单记得使用优惠码 kl888。",
+    "50G 流量请务必开启客户端的「规则分流」模式，避免国内流量误走代理。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥15（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "50GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 kl888，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "快狸 50G 流量一个月够用吗？",
+      "a": "如果主要用于查文档、浏览网页、收发邮件和社交媒体，50G 完全够用；如果每天看高清视频，建议优先考虑排在前两位的 100G–120G 档位。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-pricing-guide", "ladder-recommendation-guide"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

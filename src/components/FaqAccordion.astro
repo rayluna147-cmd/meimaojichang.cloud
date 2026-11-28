@@ -1,0 +1,115 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+  href?: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  withSchema?: boolean;
+}
+
+const { items, withSchema = true } = Astro.props;
+
+const faqSchema =
+  withSchema && items.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      }
+    : null;
+---
+
+<div class="faq-list">
+  {items.map((item) => (
+    <details class="faq-item">
+      <summary class="faq-question">
+        <span>{item.q}</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-answer">
+        <p>{item.a}</p>
+        {item.href && (
+          <a href={item.href} class="faq-link">查看详细指南 →</a>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+<style>
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-item[open] {
+    border-color: rgba(49, 91, 255, 0.45);
+  }
+
+  .faq-question {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--color-electric);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding: 0 20px 18px;
+    color: var(--color-text-secondary);
+    font-size: 0.94rem;
+    border-top: 1px solid #F0F3F8;
+    padding-top: 14px;
+  }
+
+  .faq-answer p {
+    margin-bottom: 8px;
+  }
+
+  .faq-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-klein);
+  }
+</style>

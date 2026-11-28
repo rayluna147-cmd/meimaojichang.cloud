@@ -1,0 +1,166 @@
+---
+import { FOOTER_LINKS } from '@data/navigation';
+import { SITE } from '@data/site';
+---
+
+<footer class="site-footer section-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand-link">
+          <img src="/images/icons/logo.svg" alt={`${SITE.name} Logo`} width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-en">{SITE.enName}</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          {SITE.description}
+        </p>
+        <p class="footer-disclosure">
+          {SITE.affiliateDisclosureShort} 本站独立运营，不代表任何第三方机场官方立场。
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">内容栏目</h3>
+        <ul class="footer-list">
+          {FOOTER_LINKS.navigation.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">关于与合规</h3>
+        <ul class="footer-list">
+          {FOOTER_LINKS.about.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">订阅与索引</h3>
+        <ul class="footer-list">
+          <li><a href="/rss.xml">RSS 文章订阅</a></li>
+          <li><a href="/sitemap-index.xml">XML Sitemap</a></li>
+          <li><a href="/sitemap/">HTML 网站地图</a></li>
+          <li><a href="/search/">站内全文搜索</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 {SITE.name} ({SITE.enName}) · meimaojichang.cloud · 保留所有权利。</p>
+      <p>内容由「{SITE.editorName}」整理维护 · 最近全站核验：{SITE.lastUpdated}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 64px;
+    padding-bottom: 36px;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-white);
+  }
+
+  .brand-en {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+  }
+
+  .footer-desc {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    max-width: 380px;
+    margin-bottom: 12px;
+  }
+
+  .footer-disclosure {
+    font-size: 0.8rem;
+    color: #7D89A3;
+    max-width: 380px;
+    margin-bottom: 0;
+  }
+
+  .footer-heading {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-white);
+    margin-bottom: 14px;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .footer-list a {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-list a:hover {
+    color: var(--color-lime);
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles, getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+const reviewArticles = (await getPublishedArticles()).filter((a) =>
+  ['airport-review-methodology', 'how-to-evaluate-airport-brand', 'airport-ranking-criteria'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="机场评测中心｜可核验的评测标准与单品牌评测"
+  description="没毛机场评测中心：公开评测方法论、资料核验标准、独立实测记录体系与机场品牌深度评测。"
+  canonicalPath="/reviews/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场评测' }]} />
+      <div class="section-eyebrow">INDEPENDENT REVIEWS</div>
+      <h1>机场评测中心</h1>
+      <p class="section-desc">
+        严格区分「服务商公开宣传」「独立实测数据」与「用户反馈」，所有单品牌评测均标注资料核验时间与测试环境。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>评测方法与核验指南</h2>
+      <div class="grid-3" style="margin-bottom: 48px;">
+        {reviewArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+      <h2>单品牌评测档案</h2>
+      {brands.length > 0 ? (
+        <div class="grid-3">
+          {brands.map((b) => <BrandCard brand={b} />)}
+        </div>
+      ) : (
+        <div class="notice-box notice-info">
+          <strong>首批单品牌独立评测核验中</strong>
+          <p style="margin: 6px 0 0;">每篇单品牌评测上线前需完成官网套餐核查、客户端订阅兼容性验证与条款审阅，绝不编造测试经历。</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

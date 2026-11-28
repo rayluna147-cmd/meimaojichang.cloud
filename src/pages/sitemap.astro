@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { CLIENTS } from '@data/clients';
+import { getPublishedArticles, getPublishedBrands } from '@utils/content';
+
+const articles = await getPublishedArticles();
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="HTML 网站地图｜全站公开页面索引"
+  description="没毛机场（meimaojichang.cloud）全站公开页面索引：包含核心专题、客户端百科、品牌档案与全部指南文章。"
+  canonicalPath="/sitemap/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '网站地图' }]} />
+      <div class="section-eyebrow">HTML SITEMAP</div>
+      <h1>网站地图</h1>
+      <p class="section-desc">列出本站所有真实公开页面；草稿页面与 noindex 页面不收录于此。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h2>核心栏目与专题</h2>
+        <ul class="prose">
+          <li><a href="/">首页</a></li>
+          <li><a href="/airport-recommendations/">2026 机场推荐专题</a></li>
+          <li><a href="/rankings/">机场推荐排行榜</a></li>
+          <li><a href="/ladder-recommendations/">梯子推荐专题</a></li>
+          <li><a href="/value-airports/">性价比机场专题</a></li>
+          <li><a href="/airport-pricing/">机场价格与套餐对比</a></li>
+          <li><a href="/airport-brands/">机场品牌大全</a></li>
+          <li><a href="/brands/">机场品牌数据库</a></li>
+          <li><a href="/reviews/">机场评测中心</a></li>
+          <li><a href="/comparisons/">机场品牌横向对比</a></li>
+          <li><a href="/tutorials/">使用教程中心</a></li>
+          <li><a href="/tutorials/import-subscription/">机场订阅导入教程</a></li>
+          <li><a href="/tutorials/update-subscription/">机场订阅更新教程</a></li>
+          <li><a href="/troubleshooting/">故障排查中心</a></li>
+          <li><a href="/troubleshooting/connection-failed/">连接失败排查</a></li>
+          <li><a href="/knowledge/">知识库</a></li>
+          <li><a href="/faq/">常见问题 FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>客户端百科</h2>
+        <ul class="prose">
+          <li><a href="/clients/">客户端百科总览</a></li>
+          <li><a href="/clients/windows/">Windows 机场客户端专题</a></li>
+          <li><a href="/clients/macos/">macOS 机场客户端专题</a></li>
+          <li><a href="/clients/android/">Android 机场客户端专题</a></li>
+          <li><a href="/clients/ios/">iOS / iPhone 机场客户端专题</a></li>
+          {CLIENTS.map((c) => (
+            <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>全部公开文章（{articles.length}）</h2>
+        <ul class="prose">
+          {articles.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>关于与合规页面</h2>
+        <ul class="prose">
+          <li><a href="/about/">关于没毛机场</a></li>
+          <li><a href="/editorial-policy/">编辑与评测原则</a></li>
+          <li><a href="/disclosure/">推广合作说明</a></li>
+          <li><a href="/privacy/">隐私政策</a></li>
+          <li><a href="/terms/">使用条款</a></li>
+          <li><a href="/contact/">联系方式</a></li>
+          <li><a href="/rss.xml">RSS 订阅源</a></li>
+          <li><a href="/sitemap-index.xml">XML Sitemap</a></li>
+        </ul>
+        {brands.length > 0 && (
+          <>
+            <h2 style="margin-top: 24px;">已收录品牌（{brands.length}）</h2>
+            <ul class="prose">
+              {brands.map((b) => (
+                <li><a href={`/brands/${b.slug}/`}>{b.name}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

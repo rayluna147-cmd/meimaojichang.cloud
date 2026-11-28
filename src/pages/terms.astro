@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="使用条款｜没毛机场"
+  description="阅读没毛机场（meimaojichang.cloud）的内容使用条款、免责声明与第三方服务边界说明。"
+  canonicalPath="/terms/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '使用条款' }]} />
+      <div class="section-eyebrow">TERMS OF USE</div>
+      <h1>使用条款</h1>
+      <p class="section-desc">最近更新：{SITE.lastUpdated}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>一、服务性质说明</h2>
+        <p>
+          {SITE.name}（meimaojichang.cloud）仅提供信息整理、评测参考与客户端使用教程，不构成任何形式的商业担保或法律建议。请用户在遵守当地法律法规的前提下合理使用网络工具。
+        </p>
+        <h2>二、信息时效与免责声明</h2>
+        <p>
+          第三方机场服务的价格、流量规则、节点可用性与客户端版本可能随时调整。尽管我们尽力定期核验并标注更新日期，但仍建议你在购买前以服务商官网的实时条款为准。本站不对第三方服务商的履约情况承担连带责任。
+        </p>
+        <h2>三、版权说明</h2>
+        <p>
+          本站原创文章、设计结构与整理数据归「{SITE.editorName}」所有。未经许可，请勿批量抓取或镜像复制全站内容；合理引用请注明出处并附带原文链接。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

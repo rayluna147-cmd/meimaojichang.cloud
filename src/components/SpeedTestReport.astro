@@ -1,0 +1,80 @@
+---
+import type { BrandData } from '@utils/content';
+
+interface Props {
+  records: BrandData['testRecords'];
+}
+
+const { records } = Astro.props;
+---
+
+{records && records.length > 0 ? (
+  <div class="test-table-wrap">
+    <table class="test-table">
+      <thead>
+        <tr>
+          <th>测试时间</th>
+          <th>地区 / 运营商</th>
+          <th>设备与客户端</th>
+          <th>测试节点</th>
+          <th>延迟</th>
+          <th>下载 / 上传</th>
+          <th>数据来源</th>
+        </tr>
+      </thead>
+      <tbody>
+        {records.map((r) => (
+          <tr>
+            <td>{r.testedAt}</td>
+            <td>{[r.testLocation, r.network].filter(Boolean).join(' / ') || '未标注'}</td>
+            <td>{[r.device, r.client].filter(Boolean).join(' · ') || '未标注'}</td>
+            <td>{r.nodeName || '未标注'}</td>
+            <td>{r.latency || '未标注'}</td>
+            <td>{[r.downloadSpeed, r.uploadSpeed].filter(Boolean).join(' / ') || '未标注'}</td>
+            <td>{r.source || '独立实测'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+) : (
+  <div class="notice-box notice-info">
+    <strong>暂无独立实测记录</strong>
+    <p style="margin: 6px 0 0; font-size: 0.9rem; color: var(--color-text-secondary);">
+      本站严格区分「服务商公开宣传」「独立实测数据」与「用户反馈」。在尚未完成可复现的多时段实测前，不展示虚构测速图表或主观打分。
+    </p>
+  </div>
+)}
+
+<style>
+  .test-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .test-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .test-table th,
+  .test-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .test-table th {
+    background: #EDF1F8;
+    color: var(--color-ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .test-table tr:last-child td {
+    border-bottom: none;
+  }
+</style>

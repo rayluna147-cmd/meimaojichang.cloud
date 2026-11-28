@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="机场价格与套餐对比｜月付、季付、年付与流量包解析"
+  description="全面解析机场常见计费模式：月付、季付、年付与一次性不限时流量包的优缺点，以及已收录品牌的动态价格对比。"
+  canonicalPath="/airport-pricing/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport-recommendations/' }, { label: '机场价格与套餐对比' }]} />
+      <div class="section-eyebrow">PRICING & PLANS</div>
+      <h1>机场价格与套餐对比</h1>
+      <p class="section-desc">
+        横向对比不同计费周期的风险与单价，帮助你按真实月均流量需求合理付费，避免冲动年付。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card" style="margin-bottom: 32px;">
+        <h2>主流机场套餐类型对比</h2>
+        <div class="prose">
+          <table>
+            <thead>
+              <tr>
+                <th>套餐类型</th>
+                <th>适用人群</th>
+                <th>核心优势</th>
+                <th>主要风险 / 注意事项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>月付套餐</strong></td>
+                <td>新手、首次测试某品牌</td>
+                <td>试错成本低，随时可更换</td>
+                <td>折合月均单价略高于长期套餐</td>
+              </tr>
+              <tr>
+                <td><strong>季付 / 半年付</strong></td>
+                <td>已验证本地稳定性的常规用户</td>
+                <td>单价适中，兼顾灵活性</td>
+                <td>需确认退款与折算规则</td>
+              </tr>
+              <tr>
+                <td><strong>年付套餐</strong></td>
+                <td>长期高频使用且充分信任品牌者</td>
+                <td>名义折扣通常最高</td>
+                <td>前期资金占用高，存在服务波动风险</td>
+              </tr>
+              <tr>
+                <td><strong>一次性流量包</strong></td>
+                <td>轻度查阅资料、备用线路用户</td>
+                <td>按量计费、不浪费月度过期流量</td>
+                <td>需核对是否真的「不限时」及最低消费限制</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="/articles/airport-pricing-guide/" class="btn btn-primary btn-sm" style="margin-top: 12px;">阅读完整套餐价格详解 →</a>
+      </div>
+
+      <h2>已收录品牌价格概览</h2>
+      {brands.length > 0 ? (
+        <div class="grid-3">
+          {brands.map((b) => (
+            <div class="card">
+              <h3><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+              <p>价格区间：{b.priceRange || '暂未核验'}</p>
+              <a href={`/brands/${b.slug}/`} class="btn btn-secondary btn-sm">查看完整套餐表</a>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="notice-box notice-info">
+          <strong>动态品牌价格表待录入</strong>
+          <p style="margin: 6px 0 0; font-size: 0.9rem;">当真实品牌档案发布后，此处将自动汇总各品牌的核验价位与入门套餐。</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

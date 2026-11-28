@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="没毛机场 Logo">
+  <rect width="64" height="64" rx="14" fill="#080B12"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#002FA7" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M14 20H50M14 32H46M14 44H38" stroke="#315BFF" stroke-width="1.5" stroke-opacity="0.22" stroke-linecap="round"/>
+  <path d="M44 15.5C37 18.2 28.5 19.8 19 20.6" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M17.5 30.5H46.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M15.5 41.5H49" stroke="#315BFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M31.5 20V44.5C31.5 48.2 33.8 50 38.2 50H46.5C49 50 50.5 48.6 50.5 46" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="15.5" r="3" fill="#C8F36B"/>
+  <circle cx="15.5" cy="41.5" r="2.8" fill="#315BFF"/>
+  <circle cx="50.5" cy="46" r="2.8" fill="#C8F36B"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "示例品牌模板（草稿状态不公开）",
+  "slug": "example-brand-draft",
+  "description": "这是机场品牌数据库的标准数据结构模板。将此文件复制并重命名为 <slug>.json，填入真实核验后的品牌资料并将 status 改为 published 后，系统将自动生成品牌详情页、加入排行榜与站内搜索。",
+  "featured": false,
+  "rankOrder": 99,
+  "status": "draft",
+  "hasAffiliateLink": false,
+  "priceRange": "暂未核验",
+  "suitableFor": ["待录入"],
+  "serviceFeatures": ["待核验"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng"],
+  "pros": [],
+  "cons": [],
+  "buyingNotes": ["首次购买建议优先选择月付小额套餐验证本地网络环境兼容性。"],
+  "plans": [],
+  "testRecords": [],
+  "faq": [],
+  "relatedArticleSlugs": ["how-to-choose-airport", "airport-pricing-guide"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["草稿模板，仅用于数据结构参考，不对外发布。"]
+}

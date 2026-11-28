@@ -1,0 +1,52 @@
+{
+  "name": "极连云",
+  "slug": "jilianyun",
+  "description": "本次榜单排位第 2。折前 18 元/月包含 100G 流量，配合优惠码 JLY888，定位清晰、流量扎实，是 18 元主流价位里非常稳妥的备选与主力候选。",
+  "registrationUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "hasAffiliateLink": true,
+  "promoCode": "JLY888",
+  "featured": true,
+  "rankOrder": 2,
+  "status": "published",
+  "priceRange": "¥18/月起（折前）",
+  "suitableFor": ["常规日常上网", "多设备办公协作", "月均 80–100G 用户"],
+  "serviceFeatures": ["18元/100G 均衡档位", "优惠码 JLY888", "全平台主流客户端兼容"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng", "stash"],
+  "pros": [
+    "18 元/100G 是目前最经典、最贴合大多数人月均消耗的黄金档位。",
+    "支持优惠码 JLY888，月付试错门槛低。",
+    "与排第一的光年梯形成互补，适合作为第二备选或双机场搭配。"
+  ],
+  "cons": [
+    "同为 18 元折前价，基础流量（100G）比光年梯（120G）少 20G。",
+    "独立晚高峰测速记录暂未补充，建议月付实测。"
+  ],
+  "buyingNotes": [
+    "结账前输入优惠码 JLY888 核对折后金额。",
+    "建议搭配规则分流模式使用，100G 流量足够覆盖绝大多数日常办公与查资料需求。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥18（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "100GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 JLY888，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "极连云和光年梯怎么选？",
+      "a": "两家折前都是 18 元/月，光年梯流量多 20G（120G）因此排第一；如果你需要两家互为备用，或者极连云在你的本地宽带下延迟更低，极连云同样是非常稳妥的选择。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-ranking-criteria", "how-to-choose-airport"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

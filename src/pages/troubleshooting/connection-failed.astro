@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['airport-connection-timeout', 'windows-client-connection-failed', 'iphone-shadowrocket-troubleshooting', 'android-client-connection-failed'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="机场连接失败怎么办？全平台通用排查清单"
+  description="当机场节点全部超时或客户端无法连接时，按套餐状态、系统时间、系统代理冲突与订阅更新 5 个维度快速排查。"
+  canonicalPath="/troubleshooting/connection-failed/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '故障排查', href: '/troubleshooting/' }, { label: '连接失败排查' }]} />
+      <div class="section-eyebrow">CONNECTION FAILED</div>
+      <h1>机场连接失败通用排查清单</h1>
+      <p class="section-desc">90% 的连接异常集中在 5 个原因：套餐到期/超流量、订阅未更新、系统时间误差、本地代理插件冲突或节点临时维护。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

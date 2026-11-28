@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import RankingTable from '@components/RankingTable.astro';
+import { RANKING_DIMENSIONS, RANKING_META } from '@data/ranking';
+import { getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="2026 机场推荐排行榜｜可核验维度与动态榜单"
+  description="没毛机场推荐排行榜：基于套餐透明度、客户端兼容性与可核验资料整理，不虚构评分与测速，支持按平台与价格筛选。"
+  canonicalPath="/rankings/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场推荐排行榜' }]} />
+      <div class="section-eyebrow">VERIFIABLE RANKINGS</div>
+      <h1>{RANKING_META.title}</h1>
+      <p class="section-desc">{RANKING_META.methodologyNote}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RankingTable brands={brands} showFilters={true} reservedSlots={6} />
+
+      <div style="margin-top: 56px;">
+        <div class="section-eyebrow">EVALUATION FRAMEWORK</div>
+        <h2>评测与排序参考维度</h2>
+        <div class="grid-3" style="margin-top: 20px;">
+          {RANKING_DIMENSIONS.map((dim) => (
+            <div class="card">
+              <h3>{dim.name}</h3>
+              <p class="section-desc" style="font-size: 0.9rem;">{dim.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="notice-box notice-warn" style="margin-top: 36px;">
+        <strong>评测局限与适用范围</strong>
+        <p style="margin: 6px 0 0; font-size: 0.92rem;">{RANKING_META.limitations}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

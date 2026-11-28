@@ -1,0 +1,52 @@
+---
+import { SITE } from '@data/site';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+}
+
+const { items, dark = false } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, SITE.domain).toString() } : {}),
+  })),
+};
+---
+
+<nav class={`breadcrumb ${dark ? 'breadcrumb-dark' : ''}`} aria-label="面包屑导航">
+  {items.map((item, idx) => (
+    <>
+      {idx > 0 && <span class="breadcrumb-sep" aria-hidden="true">/</span>}
+      {item.href && idx < items.length - 1 ? (
+        <a href={item.href}>{item.label}</a>
+      ) : (
+        <span aria-current="page">{item.label}</span>
+      )}
+    </>
+  ))}
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .breadcrumb-dark {
+    color: var(--color-muted);
+  }
+  .breadcrumb-dark a {
+    color: #B4C0D8;
+  }
+  .breadcrumb-dark a:hover {
+    color: var(--color-white);
+  }
+</style>

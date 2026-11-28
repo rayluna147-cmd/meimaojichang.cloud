@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ClientCard from '@components/ClientCard.astro';
+import { CLIENTS } from '@data/clients';
+---
+
+<BaseLayout
+  title="机场客户端百科｜Windows / macOS / Android / iOS 软件大全"
+  description="全平台机场客户端百科：Clash Verge Rev、Clash Meta、Shadowrocket 小火箭、Quantumult X、Stash、v2rayN、v2rayNG、sing-box 官方下载渠道与教程。"
+  canonicalPath="/clients/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '客户端百科' }]} />
+      <div class="section-eyebrow">CLIENT ENCYCLOPEDIA</div>
+      <h1>全平台机场客户端百科</h1>
+      <p class="section-desc">
+        按操作系统与软件定位整理主流代理客户端，优先提供官方开源项目与可信应用商店渠道，明确标注已停更软件的替代方案。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;">
+        <a href="/clients/windows/" class="btn btn-dark-outline btn-sm">Windows 专题</a>
+        <a href="/clients/macos/" class="btn btn-dark-outline btn-sm">macOS 专题</a>
+        <a href="/clients/android/" class="btn btn-dark-outline btn-sm">Android 专题</a>
+        <a href="/clients/ios/" class="btn btn-dark-outline btn-sm">iOS / iPhone 专题</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {CLIENTS.map((client) => (
+          <ClientCard client={client} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

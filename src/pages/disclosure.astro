@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="推广合作说明｜商业披露与独立性声明"
+  description="说明没毛机场（meimaojichang.cloud）如何处理第三方推广链接、佣金机制以及品牌评测的独立性。"
+  canonicalPath="/disclosure/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '推广合作说明' }]} />
+      <div class="section-eyebrow">AFFILIATE DISCLOSURE</div>
+      <h1>推广合作与商业披露说明</h1>
+      <p class="section-desc">透明披露本站与第三方服务商的商业关系，保障读者的知情权。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>推广链接机制</h2>
+        <p>
+          {SITE.name} 的运营与服务器维护成本部分来源于合规的推广联盟（Affiliate）合作。当页面中包含第三方推广链接时，我们会统一添加 <code>rel="nofollow sponsored noopener noreferrer"</code> 属性，并在链接附近明确标注：
+        </p>
+        <blockquote>
+          <p>{SITE.affiliateDisclosureShort}</p>
+        </blockquote>
+        <h2>独立性承诺</h2>
+        <ul>
+          <li>无推广合作的机场品牌同样可以被收录、建档与独立评测，不会因此被删减或刻意压低评价。</li>
+          <li>任何商业合作均不换取「虚假测速」「虚构评分」或「隐瞒已知不足」。</li>
+          <li>本站不代表任何第三方品牌作出退款、隐私或服务稳定性承诺，交易与售后均由用户与对应服务商直接发生。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

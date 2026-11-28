@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="机场品牌横向对比｜套餐、平台兼容性与核验资料对照"
+  description="多维横向对比不同机场品牌的套餐价格区间、支持平台、客户端兼容性与资料核验状态。"
+  canonicalPath="/comparisons/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场评测', href: '/reviews/' }, { label: '品牌横向对比' }]} />
+      <div class="section-eyebrow">SIDE-BY-SIDE COMPARISON</div>
+      <h1>机场品牌横向对比</h1>
+      <p class="section-desc">集中对比已收录品牌的关键公开参数，辅助做出更理性的购买决策。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {brands.length >= 2 ? (
+        <div class="prose">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>价格区间</th>
+                <th>支持平台</th>
+                <th>服务特点</th>
+                <th>最近核验</th>
+                <th>详情</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brands.map((b) => (
+                <tr>
+                  <td><strong>{b.name}</strong></td>
+                  <td>{b.priceRange || '暂未核验'}</td>
+                  <td>{b.supportedPlatforms.join(' / ') || '待核验'}</td>
+                  <td>{b.serviceFeatures.slice(0, 3).join('、') || '待核验'}</td>
+                  <td>{b.lastVerifiedAt || '待核验'}</td>
+                  <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div class="notice-box notice-info">
+          <strong>横向对比表将在收录 2 个及以上公开品牌后自动激活</strong>
+          <p style="margin: 6px 0 0;">目前你可以先阅读 <a href="/articles/airport-clients-comparison/">不同机场客户端完整对比指南</a> 或 <a href="/articles/airport-vs-vpn/">机场与 VPN 的区别</a>。</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import { getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="机场品牌库｜已收录与核验的机场品牌档案"
+  description="没毛机场品牌数据库：按平台兼容性、套餐价格与服务特点检索不同机场品牌，查看独立评测与核验记录。"
+  canonicalPath="/brands/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场品牌库' }]} />
+      <div class="section-eyebrow">BRAND DIRECTORY</div>
+      <h1>机场品牌数据库</h1>
+      <p class="section-desc">
+        数据驱动的机场品牌档案库，支持无限扩展。所有公开发布的品牌均需核验套餐结构、客户端兼容性与服务条款。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {brands.length > 0 ? (
+        <div class="grid-3">
+          {brands.map((brand) => (
+            <BrandCard brand={brand} />
+          ))}
+        </div>
+      ) : (
+        <div class="notice-box notice-info">
+          <strong>当前已公开收录品牌：0（品牌数据库架构已就绪）</strong>
+          <p style="margin: 8px 0 0; font-size: 0.94rem;">
+            本站不在缺乏真实资料的情况下虚构任何机场品牌。运营者可在 <code>src/content/brands/</code> 目录下新增真实品牌 JSON 并将 <code>status</code> 设为 <code>published</code>，构建后将自动生成品牌卡片、品牌详情页并纳入排行榜与 Sitemap。
+          </p>
+          <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="/articles/how-to-evaluate-airport-brand/" class="btn btn-primary btn-sm">阅读品牌判断与核验指南</a>
+            <a href="/rankings/" class="btn btn-secondary btn-sm">查看排行榜框架</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

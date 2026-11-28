@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ClientCard from '@components/ClientCard.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getClientsByPlatform, PLATFORM_META } from '@data/clients';
+import { getPublishedArticles } from '@utils/content';
+
+const meta = PLATFORM_META.windows;
+const clients = getClientsByPlatform('Windows');
+const articles = (await getPublishedArticles()).filter(
+  (a) => a.data.tags.includes('Windows') || a.data.relatedClients.some((c) => ['clash-verge-rev', 'v2rayn', 'clash-for-windows'].includes(c))
+);
+---
+
+<BaseLayout title={meta.title} description={meta.desc} canonicalPath="/clients/windows/">
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '客户端百科', href: '/clients/' }, { label: 'Windows 专题' }]} />
+      <div class="section-eyebrow">WINDOWS CLIENTS</div>
+      <h1>{meta.title}</h1>
+      <p class="section-desc">{meta.desc}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>适用 Windows 的主流客户端</h2>
+      <div class="grid-3" style="margin-bottom: 48px;">
+        {clients.map((c) => <ClientCard client={c} />)}
+      </div>
+      <h2>Windows 相关教程与排障</h2>
+      <div class="grid-3">
+        {articles.slice(0, 6).map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,154 @@
+---
+import type { BrandData } from '@utils/content';
+import { SITE } from '@data/site';
+
+interface Props {
+  brand: BrandData;
+}
+
+const { brand } = Astro.props;
+const visitUrl = brand.registrationUrl || brand.officialWebsite;
+---
+
+<article class="card brand-card" data-reveal>
+  <div class="brand-card-head">
+    {brand.logo ? (
+      <img src={brand.logo} alt={`${brand.name} Logo`} width="44" height="44" class="brand-logo-img" loading="lazy" />
+    ) : (
+      <div class="brand-monogram" aria-hidden="true">
+        {brand.name.slice(0, 2)}
+      </div>
+    )}
+    <div class="brand-head-info">
+      <h3 class="brand-card-title">
+        <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+      </h3>
+      <div class="brand-meta-row">
+        <span class="badge">{brand.priceRange || '价格暂未核验'}</span>
+        {brand.lastVerifiedAt && <span class="verify-date">核验：{brand.lastVerifiedAt}</span>}
+      </div>
+    </div>
+  </div>
+
+  <p class="brand-desc">{brand.description}</p>
+
+  {brand.serviceFeatures.length > 0 && (
+    <div class="brand-tags">
+      {brand.serviceFeatures.slice(0, 4).map((feat) => (
+        <span class="feat-tag">{feat}</span>
+      ))}
+    </div>
+  )}
+
+  <div class="brand-card-actions">
+    <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">查看评测与档案</a>
+    {visitUrl && (
+      <a
+        href={visitUrl}
+        class="btn btn-primary btn-sm"
+        target="_blank"
+        rel={brand.hasAffiliateLink ? 'nofollow sponsored noopener noreferrer' : 'noopener noreferrer'}
+      >
+        访问品牌
+      </a>
+    )}
+  </div>
+  {brand.hasAffiliateLink && visitUrl && (
+    <p class="mini-disclosure">{SITE.affiliateDisclosureShort}</p>
+  )}
+</article>
+
+<style>
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .brand-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .brand-logo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    background: var(--color-paper);
+  }
+
+  .brand-monogram {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--color-klein);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .brand-card-title {
+    font-size: 1.12rem;
+    margin-bottom: 4px;
+  }
+
+  .brand-card-title a {
+    color: var(--color-ink);
+  }
+
+  .brand-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .verify-date {
+    font-size: 0.76rem;
+    color: var(--color-text-secondary);
+  }
+
+  .brand-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .brand-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .feat-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #EEF2F8;
+    color: var(--color-graphite);
+  }
+
+  .brand-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #EEF2F7;
+  }
+
+  .mini-disclosure {
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    margin: 8px 0 0;
+  }
+</style>

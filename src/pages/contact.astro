@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="联系方式｜内容纠错与商务联系"
+  description="联系没毛编辑部进行资料纠错、品牌档案提交或合作咨询。"
+  canonicalPath="/contact/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '联系方式' }]} />
+      <div class="section-eyebrow">CONTACT</div>
+      <h1>联系我们</h1>
+      <p class="section-desc">欢迎提交内容纠错、客户端版本更新提醒或品牌资料核验申请。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>编辑部联系邮箱</h2>
+        <p>
+          当前联系邮箱配置：<code>{SITE.contactEmail}</code>
+        </p>
+        <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+          （运营者可在 <code>src/data/site.ts</code> 中将 <code>contactEmail</code> 修改为正式运营邮箱。）
+        </p>
+        <h2>来信建议包含的信息</h2>
+        <ul>
+          <li><strong>内容纠错</strong>：请附带具体页面 URL 与可核验的官方来源链接。</li>
+          <li><strong>品牌收录申请</strong>：请提供官网地址、公开套餐说明与客户端支持列表；所有收录均需经过没毛编辑部独立核验。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

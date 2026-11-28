@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['clash-subscription-import-update', 'shadowrocket-complete-guide', 'v2rayn-complete-guide', 'v2rayng-android-tutorial', 'subscription-import-failed'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="机场订阅怎么导入？全平台客户端订阅导入教程汇总"
+  description="详细说明 Clash Verge Rev、Shadowrocket 小火箭、v2rayN、v2rayNG、Stash 与 sing-box 如何正确复制并导入机场订阅链接。"
+  canonicalPath="/tutorials/import-subscription/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '使用教程', href: '/tutorials/' }, { label: '订阅导入教程' }]} />
+      <div class="section-eyebrow">SUBSCRIPTION IMPORT</div>
+      <h1>机场订阅导入完整指南</h1>
+      <p class="section-desc">导入订阅的核心原则：客户端格式必须与机场后台提供的订阅类型一一对应（Clash YAML vs 通用 Base64 vs sing-box JSON）。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card" style="margin-bottom: 36px;">
+        <h2>通用 4 步导入流程</h2>
+        <ol class="prose">
+          <li><strong>登录机场后台</strong>：在服务商仪表盘找到「一键订阅」或「复制订阅地址」。</li>
+          <li><strong>核对订阅格式</strong>：Clash Verge Rev / Stash 选 Clash 订阅；Shadowrocket / v2rayN / v2rayNG 选通用订阅；sing-box 选专用 JSON 订阅。</li>
+          <li><strong>粘贴导入并激活</strong>：在客户端的订阅（Profiles / Subscribe）栏粘贴链接并点击导入，随后选中生效。</li>
+          <li><strong>延迟测试并开启开关</strong>：测试节点延迟，选择可用节点后开启系统代理或 VPN 开关。</li>
+        </ol>
+      </div>
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

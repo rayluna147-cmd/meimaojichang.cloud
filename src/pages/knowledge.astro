@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).slice(0, 9);
+---
+
+<BaseLayout
+  title="机场知识库｜基础知识、客户端常识与套餐网络百科"
+  description="没毛机场知识库：用通俗易懂的语言解释机场基础概念、客户端差异、套餐计费逻辑与网络排障常识。"
+  canonicalPath="/knowledge/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '知识库' }]} />
+      <div class="section-eyebrow">KNOWLEDGE BASE</div>
+      <h1>没毛机场知识库</h1>
+      <p class="section-desc">剔除过度包装的营销术语，用清晰、可核验的科技编辑视角梳理机场与客户端核心知识。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

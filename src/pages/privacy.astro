@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="隐私政策｜没毛机场"
+  description="了解没毛机场（meimaojichang.cloud）作为静态内容网站的数据处理方式与隐私保护说明。"
+  canonicalPath="/privacy/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+      <div class="section-eyebrow">PRIVACY POLICY</div>
+      <h1>隐私政策</h1>
+      <p class="section-desc">最近更新：{SITE.lastUpdated}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>一、我们收集哪些信息</h2>
+        <p>
+          {SITE.name}（meimaojichang.cloud）是一个纯静态生成的资讯与知识库网站。我们<strong>不提供</strong>用户注册、账号登录或在线支付功能，因此本站不会主动收集你的姓名、手机号、密码或支付信息。
+        </p>
+        <h2>二、站内搜索与基础设施日志</h2>
+        <ul>
+          <li><strong>站内搜索</strong>：本站采用 Pagefind 静态全文搜索，检索过程在你的浏览器本地完成，不会向第三方搜索服务器发送个人身份信息。</li>
+          <li><strong>托管与 CDN 日志</strong>：网站部署于 Cloudflare Pages，托管平台可能按其标准基础设施策略处理基础访问请求日志（如 IP、请求路径与安全防护记录）。</li>
+        </ul>
+        <h2>三、外部链接</h2>
+        <p>
+          本站文章与品牌档案包含指向第三方软件开源仓库、应用商店或服务商官网的外部链接。点击离开本站后，第三方网站的隐私政策由对应运营方独立负责。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

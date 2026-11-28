@@ -1,0 +1,379 @@
+---
+import type { BrandData } from '@utils/content';
+import { RANKING_META } from '@data/ranking';
+import { SITE } from '@data/site';
+
+interface Props {
+  brands: BrandData[];
+  showFilters?: boolean;
+  reservedSlots?: number;
+}
+
+const { brands, showFilters = true, reservedSlots = 6 } = Astro.props;
+const placeholderCount = brands.length === 0 ? reservedSlots : 0;
+---
+
+<div class="ranking-wrapper" data-ranking-wrapper>
+  {showFilters && (
+    <div class="ranking-toolbar">
+      <div class="filter-group">
+        <label for="ranking-search" class="sr-only">搜索品牌名称</label>
+        <input
+          type="search"
+          id="ranking-search"
+          class="filter-input"
+          placeholder="按品牌名称搜索…"
+          data-ranking-search
+        />
+        <select class="filter-select" aria-label="按适用平台筛选" data-ranking-platform>
+          <option value="">全部平台</option>
+          <option value="Windows">Windows</option>
+          <option value="macOS">macOS</option>
+          <option value="Android">Android</option>
+          <option value="iOS">iOS</option>
+        </select>
+        <select class="filter-select" aria-label="按价格区间筛选" data-ranking-price>
+          <option value="">全部价位</option>
+          <option value="低价">入门 / 低价</option>
+          <option value="中端">常规 / 性价比</option>
+          <option value="高端">高配 / 进阶</option>
+        </select>
+      </div>
+      <div class="ranking-meta-pill">
+        <span>榜单核验：{RANKING_META.lastUpdated}</span>
+        <span>·</span>
+        <span>已收录公开品牌：{brands.length}</span>
+      </div>
+    </div>
+  )}
+
+  {brands.length > 0 ? (
+    <div class="ranking-list" data-ranking-list>
+      {brands.map((brand, idx) => {
+        const visitUrl = brand.registrationUrl || brand.officialWebsite;
+        return (
+          <div
+            class="ranking-row card"
+            data-brand-row
+            data-name={brand.name.toLowerCase()}
+            data-platforms={brand.supportedPlatforms.join(',')}
+            data-price={brand.priceRange || ''}
+          >
+            <div class="rank-num">
+              <span class="rank-badge">#{brand.rankOrder ?? idx + 1}</span>
+            </div>
+            <div class="rank-brand">
+              {brand.logo ? (
+                <img src={brand.logo} alt={`${brand.name} Logo`} width="40" height="40" class="rank-logo" loading="lazy" />
+              ) : (
+                <div class="rank-monogram" aria-hidden="true">{brand.name.slice(0, 2)}</div>
+              )}
+              <div>
+                <h3 class="rank-name">
+                  <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                </h3>
+                <p class="rank-desc">{brand.description}</p>
+              </div>
+            </div>
+            <div class="rank-col">
+              <div class="rank-col-label">价格区间</div>
+              <div class="rank-col-val">{brand.priceRange || '暂未核验'}</div>
+            </div>
+            <div class="rank-col">
+              <div class="rank-col-label">套餐特点 / 适合人群</div>
+              <div class="rank-tags">
+                {(brand.serviceFeatures.length ? brand.serviceFeatures : brand.suitableFor).slice(0, 3).map((t) => (
+                  <span class="rank-tag">{t}</span>
+                ))}
+              </div>
+            </div>
+            <div class="rank-col">
+              <div class="rank-col-label">资料核验日期</div>
+              <div class="rank-col-val">{brand.lastVerifiedAt || '待核验'}</div>
+            </div>
+            <div class="rank-actions">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">查看评测</a>
+              {visitUrl && (
+                <a
+                  href={visitUrl}
+                  class="btn btn-primary btn-sm"
+                  target="_blank"
+                  rel={brand.hasAffiliateLink ? 'nofollow sponsored noopener noreferrer' : 'noopener noreferrer'}
+                >
+                  访问品牌
+                </a>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="ranking-empty-framework">
+      <div class="notice-box notice-info">
+        <strong>榜单资料核验录入中（预留首批 {placeholderCount} 个推荐位，数据库支持无限扩展）</strong>
+        <p style="margin: 8px 0 0; font-size: 0.92rem;">
+          根据「没毛编辑部」内容规范，在尚未完成真实机场品牌的官网套餐、订阅兼容性与服务条款核验前，本站<strong>绝不虚构品牌名称、虚假评分、虚假价格或假测速数据</strong>。在 <code>src/content/brands/</code> 中录入真实品牌 JSON 并将 <code>status</code> 设为 <code>published</code> 后，排行榜将自动生成。
+        </p>
+      </div>
+      <div class="reserved-grid">
+        {Array.from({ length: placeholderCount }).map((_, idx) => (
+          <div class="reserved-slot card">
+            <div class="reserved-top">
+              <span class="rank-badge muted-rank">#{idx + 1}</span>
+              <span class="badge badge-muted">待核验录入</span>
+            </div>
+            <h3 class="reserved-title">推荐席位 {idx + 1}（待录入真实品牌）</h3>
+            <p class="reserved-desc">
+              核验维度：套餐价格透明度 · 客户端订阅兼容性 · 售后工单说明 · 独立实测记录。
+            </p>
+            <div class="reserved-foot">
+              <a href="/articles/airport-review-methodology/" class="read-more">查看收录与评测标准 →</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="affiliate-note">
+    <strong>榜单说明：</strong>{RANKING_META.methodologyNote} {SITE.affiliateDisclosureShort}
+  </div>
+</div>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .ranking-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-input,
+  .filter-select {
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .ranking-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  .ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ranking-row {
+    display: grid;
+    grid-template-columns: 64px 2fr 1fr 1.3fr 110px auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 32px;
+    padding-inline: 8px;
+    border-radius: 6px;
+    background-color: var(--color-klein);
+    color: var(--color-white);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .rank-badge.muted-rank {
+    background-color: var(--color-ink);
+    color: var(--color-lime);
+  }
+
+  .rank-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rank-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+  }
+
+  .rank-monogram {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .rank-name {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+  }
+
+  .rank-name a {
+    color: var(--color-ink);
+  }
+
+  .rank-desc {
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .rank-col-label {
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    margin-bottom: 4px;
+  }
+
+  .rank-col-val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .rank-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .rank-tag {
+    font-size: 0.74rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--color-ice);
+    color: var(--color-klein);
+  }
+
+  .rank-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .reserved-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .reserved-slot {
+    border-style: dashed;
+    background-color: #FAFBFD;
+  }
+
+  .reserved-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .reserved-title {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .reserved-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .reserved-foot {
+    padding-top: 10px;
+    border-top: 1px solid #EEF2F7;
+  }
+
+  .read-more {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-klein);
+  }
+
+  @media (max-width: 1024px) {
+    .ranking-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .reserved-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .reserved-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-ranking-wrapper]').forEach((wrap) => {
+      const searchInput = wrap.querySelector('[data-ranking-search]');
+      const platformSelect = wrap.querySelector('[data-ranking-platform]');
+      const priceSelect = wrap.querySelector('[data-ranking-price]');
+      const rows = wrap.querySelectorAll('[data-brand-row]');
+      if (!rows.length) return;
+
+      const applyFilters = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const plat = platformSelect?.value || '';
+        const price = priceSelect?.value || '';
+        rows.forEach((row) => {
+          const name = row.getAttribute('data-name') || '';
+          const platforms = row.getAttribute('data-platforms') || '';
+          const priceVal = row.getAttribute('data-price') || '';
+          const matchQ = !q || name.includes(q);
+          const matchPlat = !plat || platforms.includes(plat);
+          const matchPrice = !price || priceVal.includes(price);
+          row.style.display = matchQ && matchPlat && matchPrice ? '' : 'none';
+        });
+      };
+
+      searchInput?.addEventListener('input', applyFilters);
+      platformSelect?.addEventListener('change', applyFilters);
+      priceSelect?.addEventListener('change', applyFilters);
+    });
+  })();
+</script>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) =>
+  ['客户端指南', 'Clash专题', 'iOS客户端', '其他客户端'].includes(a.data.category)
+);
+---
+
+<BaseLayout
+  title="使用教程中心｜机场新手入门、订阅导入与全平台客户端配置"
+  description="全平台机场与客户端使用教程：涵盖订阅导入、订阅更新、Clash Verge Rev、小火箭 Shadowrocket、v2rayN、v2rayNG、sing-box 与故障排查。"
+  canonicalPath="/tutorials/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '使用教程' }]} />
+      <div class="section-eyebrow">TUTORIALS HUB</div>
+      <h1>机场与客户端使用教程</h1>
+      <p class="section-desc">按步骤手把手完成客户端安装、机场订阅导入、节点测速与自动更新配置。</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+        <a href="/tutorials/import-subscription/" class="btn btn-primary btn-sm">订阅导入专题</a>
+        <a href="/tutorials/update-subscription/" class="btn btn-dark-outline btn-sm">订阅更新专题</a>
+        <a href="/troubleshooting/" class="btn btn-dark-outline btn-sm">故障排查中心</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

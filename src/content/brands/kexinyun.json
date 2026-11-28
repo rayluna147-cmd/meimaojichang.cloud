@@ -1,0 +1,50 @@
+{
+  "name": "可信云",
+  "slug": "kexinyun",
+  "description": "本次榜单排位第 6。折前 15 元/月、每月 60G 流量，配合优惠码 kxy80。在 15 元入门档位中比常规 50G 多出 10G 流量余量，适合轻中度用户作为低成本备选。",
+  "registrationUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "hasAffiliateLink": true,
+  "promoCode": "kxy80",
+  "featured": true,
+  "rankOrder": 6,
+  "status": "published",
+  "priceRange": "¥15/月起（折前）",
+  "suitableFor": ["轻中度日常使用", "15元档追求多一点流量", "低成本备用机场"],
+  "serviceFeatures": ["15元/60G 入门升级流量", "优惠码 kxy80", "全平台主流客户端兼容"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng"],
+  "pros": [
+    "同样是 15 元折前价，每月给到 60G 流量，比 50G 档位略多一点缓冲空间。",
+    "支持优惠码 kxy80，首次月付体验几乎无压力。"
+  ],
+  "cons": [
+    "相比 18 元 100G–120G 的主力档位，加 3 元就能翻倍流量，因此综合主力推荐顺位靠后。"
+  ],
+  "buyingNotes": [
+    "下单时记得输入优惠码 kxy80。",
+    "适合轻度使用或作为主力机场之外的第二条备用订阅。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥15（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "60GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 kxy80，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "可信云 15 元 60G 适合什么人？",
+      "a": "适合预算严格控制在 15 元以内、平时不怎么看高清视频，但希望比 50G 多一点余量的轻中度用户。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-ranking-criteria", "airport-pricing-guide"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

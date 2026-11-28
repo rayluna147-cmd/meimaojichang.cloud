@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="编辑与评测原则｜资料核验、实测标准与更新机制"
+  description="公开没毛编辑部的内容审核规范、机场品牌资料来源区分、独立实测记录标准与定期更新机制。"
+  canonicalPath="/editorial-policy/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '编辑与评测原则' }]} />
+      <div class="section-eyebrow">EDITORIAL POLICY</div>
+      <h1>编辑与评测原则</h1>
+      <p class="section-desc">每一份品牌档案与客户端教程，都遵循「可核验、不虚构、区分事实与观点」的编辑底线。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>一、严格区分四类信息来源</h2>
+        <ul>
+          <li><strong>服务商公开宣传资料</strong>：官网标示的套餐价格、流量额度、设备数限制与条款说明。</li>
+          <li><strong>独立实测数据</strong>：仅采信标注了测试时间、测试地区、本地运营商、设备、客户端版本与套餐档位的记录；无记录时明确标注「暂无独立实测记录」。</li>
+          <li><strong>用户反馈</strong>：汇总长期使用中的共性问题与售后体验，不以极端个例代表整体。</li>
+          <li><strong>尚未核验信息</strong>：无法确认的价格、版本号或功能统一标注「暂未核验」。</li>
+        </ul>
+        <h2>二、软件下载渠道原则</h2>
+        <p>
+          客户端百科仅收录官方 GitHub 开源仓库、官方网站或 Apple App Store / Google Play 等可信应用商店链接。对于已停止维护的软件（如 Clash for Windows），明确提示风险并提供活跃维护的替代客户端。
+        </p>
+        <h2>三、更新与纠错机制</h2>
+        <p>
+          每篇文章与品牌档案均展示最近更新或核验日期。若读者发现信息过期或链接失效，欢迎通过 <a href="/contact/">联系方式</a> 反馈给「{SITE.editorName}」。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

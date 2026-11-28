@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = (await getPublishedArticles()).filter((a) => a.data.category === '故障排查');
+---
+
+<BaseLayout
+  title="机场故障排查中心｜连接失败、超时与订阅失效解决方案"
+  description="系统排查机场使用过程中的常见故障：订阅导入失败、连接超时、更新失败、Windows/iPhone/Android 客户端无法连接及流量用完处理。"
+  canonicalPath="/troubleshooting/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '故障排查中心' }]} />
+      <div class="section-eyebrow">TROUBLESHOOTING</div>
+      <h1>常见故障排查中心</h1>
+      <p class="section-desc">遇到节点超时、订阅报错或客户端连不上？按设备与症状定位具体原因。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

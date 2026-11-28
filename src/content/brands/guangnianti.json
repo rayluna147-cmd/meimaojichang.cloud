@@ -1,0 +1,55 @@
+{
+  "name": "光年梯",
+  "slug": "guangnianti",
+  "description": "本次榜单综合排位第 1。折前 18 元/月即可给到 120G 流量，折算单价在同档位里优势明显，配合优惠码 GNT80 入手门槛更低，适合作为主力月付机场优先尝试。",
+  "registrationUrl": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
+  "hasAffiliateLink": true,
+  "promoCode": "GNT80",
+  "featured": true,
+  "rankOrder": 1,
+  "status": "published",
+  "priceRange": "¥18/月起（折前）",
+  "suitableFor": ["主力日常办公", "追求高流量性价比", "新手月付试错"],
+  "serviceFeatures": ["18元/120G 流量性价比突出", "优惠码 GNT80", "支持主流 Clash 与通用订阅"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng", "stash"],
+  "pros": [
+    "折前 18 元/月给到 120G 流量，每 100G 折合成本在 6 家中最低。",
+    "支持使用优惠码 GNT80 进一步降低首次试错成本。",
+    "120G 流量档位兼顾日常办公、查资料与适度高清视频，不容易月中告急。"
+  ],
+  "cons": [
+    "高配档位及晚高峰独立实测数据暂未录入，建议先用月付自行验证本地宽带表现。"
+  ],
+  "buyingNotes": [
+    "下单时记得在结算页填写优惠码 GNT80。",
+    "首次使用建议先选月付 120G 档位，验证所在地区电信/联通/移动晚高峰体验后再决定是否续费。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥18（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "120GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 GNT80，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "光年梯为什么排在本次榜单第一位？",
+      "a": "同为 18 元月付档位，光年梯直接给到 120G 流量，比同价位常规 100G 套餐多出 20% 余量，加上优惠码 GNT80，在单价和实用度上最均衡。"
+    },
+    {
+      "q": "光年梯优惠码怎么使用？",
+      "a": "通过注册入口进入官网选择套餐后，在订单结算页输入优惠码 GNT80 即可查看实时折扣。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-ranking-criteria", "airport-pricing-guide"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

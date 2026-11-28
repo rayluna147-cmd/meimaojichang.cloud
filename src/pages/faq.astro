@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+
+const faqs = [
+  {
+    q: '机场和 VPN 有什么本质区别？',
+    a: '传统商业 VPN 通常自带封闭客户端并按设备/账号订阅；机场服务商主要提供基于标准协议的节点订阅链接，用户可自由搭配 Clash Verge Rev、Shadowrocket、v2rayN 等第三方客户端并精细控制分流规则。',
+    href: '/articles/airport-vs-vpn/',
+  },
+  {
+    q: '第一次买机场应该选月付还是年付？',
+    a: '强烈建议新手首次购买选择月付或小额流量包。只有在实际验证过你所在地区、宽带运营商与晚高峰表现均符合预期后，再考虑季付或更长周期。',
+    href: '/articles/airport-pricing-guide/',
+  },
+  {
+    q: 'Windows 和 macOS 目前最推荐什么客户端？',
+    a: '推荐开源且持续活跃维护的 Clash Verge Rev（内置 mihomo 内核）；偏好轻量通用订阅管理的用户可选择 v2rayN。已停止维护的 Clash for Windows 不建议新用户使用。',
+    href: '/clients/windows/',
+  },
+  {
+    q: 'iPhone 必须使用海外 Apple ID 才能下载小火箭吗？',
+    a: '是的。Shadowrocket、Stash、Quantumult X 均未在中国大陆区 App Store 上架，需使用美区、港区等海外 Apple ID 登录 App Store 购买下载。',
+    href: '/clients/ios/',
+  },
+  {
+    q: '为什么客户端显示已连接，但网页打不开或全部超时？',
+    a: '常见原因包括：套餐流量已耗尽或已到期、订阅长期未更新、系统代理未开启或与浏览器代理插件冲突、设备系统时间误差过大。建议按连接失败排查清单逐项核对。',
+    href: '/troubleshooting/connection-failed/',
+  },
+  {
+    q: '没毛机场是机场服务商吗？',
+    a: '不是。没毛机场（meimaojichang.cloud）是独立的中文信息评测与客户端百科网站，不直接提供代理节点服务，也不代表任何第三方机场官方立场。',
+    href: '/about/',
+  },
+];
+---
+
+<BaseLayout
+  title="常见问题 FAQ｜机场选购、客户端安装与排障解答"
+  description="汇总新手与日常用户关于机场推荐、套餐计费、Clash/小火箭配置与连接故障的高频问答。"
+  canonicalPath="/faq/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '常见问题 FAQ' }]} />
+      <div class="section-eyebrow">FAQ</div>
+      <h1>常见问题解答</h1>
+      <p class="section-desc">直击机场选购、客户端安装与订阅维护中的高频疑问。</p>
+    </div>
+  </section>
+  <section class="section" data-pagefind-body>
+    <div class="container-narrow">
+      <FaqAccordion items={faqs} withSchema={true} />
+    </div>
+  </section>
+</BaseLayout>

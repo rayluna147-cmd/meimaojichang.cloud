@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="关于没毛机场｜网站定位与运营说明"
+  description="了解没毛机场（meimaojichang.cloud）的内容定位、编辑团队理念以及与第三方服务商的独立关系。"
+  canonicalPath="/about/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '关于我们' }]} />
+      <div class="section-eyebrow">ABOUT US</div>
+      <h1>关于没毛机场</h1>
+      <p class="section-desc">清晰、克制、可核验的中文机场推荐、品牌资料库与全平台客户端百科。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card prose">
+        <h2>我们的定位</h2>
+        <p>
+          <strong>{SITE.name}（{SITE.enName}，meimaojichang.cloud）</strong> 是一个独立运营的中文数字知识库与评测指南网站。我们围绕「机场选购、套餐价格透明度、全平台客户端配置（Windows / macOS / Android / iOS）与常见网络故障排查」持续产出结构化内容。
+        </p>
+        <h2>独立运营声明</h2>
+        <p>
+          本站<strong>不是</strong>任何机场服务商的官方网站，也不直接提供代理节点、支付收款或售后工单服务。我们介绍第三方机场品牌与开源/商业客户端，旨在帮助读者降低信息差与试错成本。
+        </p>
+        <h2>内容维护方式</h2>
+        <p>
+          全站内容由「{SITE.editorName}」统一维护。所有品牌档案与软件百科均标注最近资料核验日期；对于尚未核验的数据，我们明确标注「暂未核验」或「暂无独立实测记录」，拒绝编造虚构排名、假评分与假测速。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

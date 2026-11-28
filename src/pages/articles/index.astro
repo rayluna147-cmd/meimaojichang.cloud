@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getPublishedArticles } from '@utils/content';
+
+const articles = await getPublishedArticles();
+const categories = ['全部', ...Array.from(new Set(articles.map((a) => a.data.category)))];
+---
+
+<BaseLayout
+  title="全部文章与深度指南｜没毛机场知识库"
+  description="浏览没毛机场全部机场推荐指南、客户端使用教程、订阅管理与故障排查文章。"
+  canonicalPath="/articles/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '全部文章' }]} />
+      <div class="section-eyebrow">ALL ARTICLES</div>
+      <h1>全部指南与深度文章</h1>
+      <p class="section-desc">共收录 {articles.length} 篇由「没毛编辑部」整理维护的原创中文指南，覆盖选购、配置与排障。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cat-tabs" id="cat-tabs">
+        {categories.map((cat, idx) => (
+          <button type="button" class={`cat-tab ${idx === 0 ? 'is-active' : ''}`} data-cat={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="articles-grid">
+        {articles.map((article) => (
+          <div data-article-cat={article.data.category}>
+            <ArticleCard article={article} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .cat-tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-graphite);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-tab.is-active,
+  .cat-tab:hover {
+    background: var(--color-klein);
+    border-color: var(--color-klein);
+    color: var(--color-white);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('.cat-tab');
+    const items = document.querySelectorAll('[data-article-cat]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const target = tab.getAttribute('data-cat');
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-article-cat');
+          item.style.display = target === '全部' || cat === target ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

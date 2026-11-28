@@ -1,0 +1,50 @@
+{
+  "name": "边缘节点",
+  "slug": "bianyuanjiedian",
+  "description": "本次榜单排位第 5。折前 25 元/月、每月 100G 流量，配合优惠码 xk808。定价略高于前四名，更适合预算相对宽裕、愿意为不同线路池多留一个备选的用户。",
+  "registrationUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "hasAffiliateLink": true,
+  "promoCode": "xk808",
+  "featured": true,
+  "rankOrder": 5,
+  "status": "published",
+  "priceRange": "¥25/月起（折前）",
+  "suitableFor": ["预算相对宽裕用户", "100G 常规月度需求", "追求差异化线路备选"],
+  "serviceFeatures": ["25元/100G 进阶价位", "优惠码 xk808", "全平台主流客户端支持"],
+  "supportedPlatforms": ["Windows", "macOS", "Android", "iOS"],
+  "supportedClients": ["clash-verge-rev", "shadowrocket", "v2rayn", "v2rayng", "stash"],
+  "pros": [
+    "100G 月度流量足够覆盖常规工作与娱乐需求。",
+    "配合优惠码 xk808 可抵消一部分折前价差。"
+  ],
+  "cons": [
+    "折前 25 元/100G 的单价高于光年梯（18元/120G）与极连云（18元/100G），纯看价格性价比排位靠后。"
+  ],
+  "buyingNotes": [
+    "务必在结算页使用优惠码 xk808 降低实际月付成本。",
+    "如果对价格敏感，建议先对比排在前两位的 18 元档位。"
+  ],
+  "plans": [
+    {
+      "name": "基础月付套餐",
+      "price": "¥25（折前）",
+      "currency": "CNY",
+      "billingPeriod": "月付",
+      "traffic": "100GB / 月",
+      "validity": "30 天",
+      "description": "可用优惠码 xk808，具体折后价以官网结算页为准",
+      "source": "核验录入基础套餐信息",
+      "lastVerifiedAt": "2026-11-28"
+    }
+  ],
+  "testRecords": [],
+  "faq": [
+    {
+      "q": "边缘节点为什么排在第五位？",
+      "a": "主要基于折前价格与流量的横向性价比考量：同样是 100G 流量，边缘节点折前 25 元高于极连云的 18 元，因此按大众性价比优先原则排在第五。"
+    }
+  ],
+  "relatedArticleSlugs": ["2026-airport-recommendation-guide", "airport-ranking-criteria", "airport-pricing-guide"],
+  "lastVerifiedAt": "2026-11-28",
+  "sourceNotes": ["基础套餐价格、流量与优惠码核验于 2026-11-28；具体折后价及更多档位以官网实时显示为准。"]
+}

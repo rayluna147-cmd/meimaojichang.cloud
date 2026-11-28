@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import { getPublishedBrands } from '@utils/content';
+
+const brands = await getPublishedBrands();
+---
+
+<BaseLayout
+  title="机场品牌大全｜品牌档案与服务特性索引"
+  description="没毛机场品牌大全：集中检索已收录机场品牌的公开档案、客户端兼容说明与核验更新时间。"
+  canonicalPath="/airport-brands/"
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb dark={true} items={[{ label: '首页', href: '/' }, { label: '机场品牌大全' }]} />
+      <div class="section-eyebrow">ALL BRANDS</div>
+      <h1>机场品牌大全</h1>
+      <p class="section-desc">按品牌名称与核验状态整理的独立档案索引，未核验品牌不予虚构展示。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {brands.length > 0 ? (
+        <div class="grid-3">
+          {brands.map((b) => <BrandCard brand={b} />)}
+        </div>
+      ) : (
+        <div class="notice-box notice-info">
+          <strong>品牌档案持续录入中</strong>
+          <p style="margin: 6px 0 0;">你可以先前往 <a href="/brands/">机场品牌数据库</a> 或阅读 <a href="/articles/how-to-evaluate-airport-brand/">机场品牌判断指南</a>。</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

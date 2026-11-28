@@ -1,0 +1,26 @@
+{
+  "name": "meimaojichang-cloud",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "没毛机场 (meimaojichang.cloud) - 中文机场推荐、排行榜、品牌评测与客户端百科",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "push": "powershell -ExecutionPolicy Bypass -File scripts/auto-push.ps1",
+    "deploy": "npm run build && npm run push",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.3.0",
+    "typescript": "^5.7.3"
+  }
+}

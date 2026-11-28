@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { CLIENTS, type ClientSoftware } from '@data/clients';
+import { getPublishedArticles } from '@utils/content';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+interface Props {
+  client: ClientSoftware;
+}
+
+const { client } = Astro.props;
+const allArticles = await getPublishedArticles();
+const relatedArticles = allArticles
+  .filter((a) => client.relatedArticleSlugs.includes(a.id) || a.data.relatedClients.includes(client.slug))
+  .slice(0, 3);
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: client.name,
+  operatingSystem: client.platforms.join(', '),
+  applicationCategory: 'UtilitiesApplication',
+  description: client.summary,
+  url: client.officialUrl,
+};
+---
+
+<BaseLayout
+  title={`${client.name} 客户端百科、官方下载与机场订阅教程`}
+  description={`${client.name} 介绍、适用系统（${client.platforms.join('/')}）、维护状态、官方下载渠道、订阅导入步骤与常见问题排查。`}
+  canonicalPath={`/clients/${client.slug}/`}
+  jsonLd={softwareSchema}
+>
+  <section class="section-dark section-sm">
+    <div class="container">
+      <Breadcrumb
+        dark={true}
+        items={[
+          { label: '首页', href: '/' },
+          { label: '客户端百科', href: '/clients/' },
+          { label: client.name },
+        ]}
+      />
+      <div class="section-eyebrow">CLIENT ENCYCLOPEDIA · {client.platforms.join(' / ')}</div>
+      <h1>{client.name}</h1>
+      <p class="section-desc">{client.summary}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;">
+        <span class="badge badge-dark">维护状态：{client.maintenanceStatus}</span>
+        <span class="badge badge-dark">授权/价格：{client.licenseOrPrice}</span>
+        <span class="badge badge-dark">最近核验：{client.lastVerifiedAt}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-pagefind-body>
+    <div class="container client-detail-stack">
+      {client.maintenanceStatus === '已停止维护' && (
+        <div class="notice-box notice-warn">
+          <strong>维护状态提醒：已停止维护</strong>
+          <p style="margin: 6px 0 0;">{client.maintenanceNote}</p>
+        </div>
+      )}
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>软件定位与主要功能</h2>
+          <p>{client.positioning}</p>
+          <ul>
+            {client.keyFeatures.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <h2>官方项目与下载渠道</h2>
+          <p style="font-size: 0.9rem; color: var(--color-text-secondary);">{client.maintenanceNote}</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+            {client.downloadChannels.map((ch) => (
+              <div class="download-item">
+                <a href={ch.url} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  {ch.label} ↗
+                </a>
+                {ch.note && <p class="download-note">{ch.note}</p>}
+              </div>
+            ))}
+          </div>
+          <h3 style="margin-top: 18px; font-size: 1rem;">兼容机场订阅格式</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {client.supportedSubscriptions.map((s) => <span class="badge">{s}</span>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>基础安装步骤</h2>
+          <ol>
+            {client.installSteps.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
+        <div class="card">
+          <h2>机场订阅导入步骤</h2>
+          <ol>
+            {client.importSteps.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
+      </div>
+
+      {client.commonIssues.length > 0 && (
+        <div>
+          <h2>{client.shortName} 常见问题</h2>
+          <FaqAccordion items={client.commonIssues} withSchema={true} />
+        </div>
+      )}
+
+      {relatedArticles.length > 0 && (
+        <div>
+          <h2>相关深度教程</h2>
+          <div class="grid-3">
+            {relatedArticles.map((article) => <ArticleCard article={article} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .client-detail-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .download-note {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin: 6px 0 0;
+  }
+</style>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#080B12"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#002FA7"/>
+  <g opacity="0.25">
+    <path d="M80 120H1120M80 240H1120M80 360H1120M80 480H1120" stroke="#315BFF" stroke-width="1"/>
+    <path d="M240 60V570M480 60V570M720 60V570M960 60V570" stroke="#315BFF" stroke-width="1"/>
+  </g>
+  <rect x="760" y="130" width="340" height="340" rx="28" fill="#002FA7" fill-opacity="0.32" stroke="#315BFF" stroke-width="2"/>
+  <circle cx="840" cy="210" r="10" fill="#C8F36B"/>
+  <circle cx="1010" cy="260" r="8" fill="#315BFF"/>
+  <circle cx="910" cy="390" r="10" fill="#FFFFFF"/>
+  <path d="M840 210L1010 260L910 390L840 210Z" stroke="#315BFF" stroke-width="2.5"/>
+  <text x="90" y="210" fill="#8995AD" font-family="Inter, sans-serif" font-size="24" font-weight="600" letter-spacing="4">MEIMAO JICHANG · DIRECTORY</text>
+  <text x="90" y="305" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="72" font-weight="800">没毛机场</text>
+  <text x="90" y="380" fill="#E8EEFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="32" font-weight="500">机场推荐、品牌评测与全平台客户端百科</text>
+  <text x="90" y="485" fill="#C8F36B" font-family="Inter, sans-serif" font-size="24" font-weight="600">meimaojichang.cloud</text>
+</svg>

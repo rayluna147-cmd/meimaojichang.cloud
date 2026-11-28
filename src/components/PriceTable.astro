@@ -1,0 +1,78 @@
+---
+import type { BrandData } from '@utils/content';
+
+interface Props {
+  plans: BrandData['plans'];
+}
+
+const { plans } = Astro.props;
+---
+
+{plans && plans.length > 0 ? (
+  <div class="price-table-wrap">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>套餐名称</th>
+          <th>价格</th>
+          <th>计费周期</th>
+          <th>流量额度</th>
+          <th>设备 / 限速说明</th>
+          <th>核验日期</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plans.map((p) => (
+          <tr>
+            <td><strong>{p.name}</strong></td>
+            <td>{p.price ? `${p.price} ${p.currency || 'CNY'}` : '暂未核验'}</td>
+            <td>{p.billingPeriod || '暂未核验'}</td>
+            <td>{p.traffic || '暂未核验'}</td>
+            <td>{[p.deviceLimit, p.speedLimit, p.description].filter(Boolean).join(' · ') || '暂未核验'}</td>
+            <td>{p.lastVerifiedAt || '暂未核验'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+) : (
+  <div class="notice-box">
+    <strong>套餐价格：暂未核验</strong>
+    <p style="margin: 6px 0 0; font-size: 0.9rem; color: var(--color-text-secondary);">
+      当前尚未录入该品牌经核验的公开套餐价格表。待完成官网核验后将按月付、季付、年付及流量包结构动态呈现。
+    </p>
+  </div>
+)}
+
+<style>
+  .price-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .price-table th {
+    background: #EDF1F8;
+    color: var(--color-ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .price-table tr:last-child td {
+    border-bottom: none;
+  }
+</style>
