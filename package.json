@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "push": "powershell -ExecutionPolicy Bypass -File scripts/auto-push.ps1",
+    "indexnow": "node scripts/indexnow/auto-submit.mjs",
     "deploy": "npm run build && npm run push",
     "astro": "astro"
   },
