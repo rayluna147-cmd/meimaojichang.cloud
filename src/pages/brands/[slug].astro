@@ -89,6 +89,18 @@ const visitUrl = brand.registrationUrl || brand.officialWebsite;
         </div>
       </div>
 
+      {brand.reviewSections && brand.reviewSections.length > 0 && (
+        <article class="card prose">
+          <h2>{brand.name} 深度评测与排名理由</h2>
+          {brand.reviewSections.map((sec) => (
+            <section>
+              <h3>{sec.heading}</h3>
+              {sec.paragraphs.map((p) => <p>{p}</p>)}
+            </section>
+          ))}
+        </article>
+      )}
+
       <div>
         <h2>套餐与价格表</h2>
         <PriceTable plans={brand.plans} />

@@ -88,6 +88,14 @@ const brands = defineCollection({
     pros: z.array(z.string()).default([]),
     cons: z.array(z.string()).default([]),
     buyingNotes: z.array(z.string()).default([]),
+    reviewSections: z
+      .array(
+        z.object({
+          heading: z.string(),
+          paragraphs: z.array(z.string()),
+        })
+      )
+      .default([]),
     plans: z.array(planSchema).default([]),
     testRecords: z.array(testRecordSchema).default([]),
     faq: z
